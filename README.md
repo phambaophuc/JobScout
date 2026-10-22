@@ -1,98 +1,139 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# JobScout 🚀
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+[![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)](https://nestjs.com/)
+[![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![PostgreSQL](https://img.shields.io/badge/postgres-%233178C6.svg?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+JobScout is a backend application built with NestJS that scrapes job postings from `itviec.com` and stores them in a PostgreSQL database. It provides an API to fetch these job listings.
 
-## Project setup
+## Table of Contents
+
+- [🚀 Project Title & Badges](#project-title--badges)
+- [📝 Description](#description)
+- [📚 Table of Contents](#table-of-contents)
+- [✨ Features](#features)
+- [🛠️ Tech Stack](#tech-stack)
+- [🚀 Installation](#installation)
+- [💡 Usage](#usage)
+- [✨ Footer](#footer)
+
+## ✨ Features
+
+- **Job Scraping:** Scrapes job data from `itviec.com` based on a provided keyword.
+- **Data Persistence:** Stores scraped job information in a PostgreSQL database.
+- **API Endpoints:** Provides RESTful API endpoints to retrieve job listings.
+- **Automated Data Collection:** Supports automated collection of job data.
+- **TypeORM Integration:** Utilizes TypeORM for efficient database interactions and migrations.
+- **Environment Configuration:** Uses `dotenv` for managing environment variables.
+
+## 🛠️ Tech Stack
+
+- **Language:** TypeScript
+- **Framework:** NestJS
+- **Database:** PostgreSQL
+- **Scraping:** Cheerio, Axios
+- **ORM:** TypeORM
+- **Containerization:** Docker (with Docker Compose)
+- **Development Tools:** ESLint, Prettier, Jest
+
+## 🚀 Installation
+
+### Prerequisites
+
+- Node.js (v20.0.0 or higher)
+- npm or pnpm (v10.0.0 or higher)
+- PostgreSQL Database
+
+### Steps
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/phambaophuc/JobScout.git
+    cd JobScout
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    # or
+    pnpm install
+    ```
+
+3.  **Configure environment variables:**
+    Create a `.env` file in the root directory based on `.env.example`:
+    ```bash
+    cp .env.example .env
+    ```
+    Edit the `.env` file with your PostgreSQL database credentials:
+    ```env
+    DB_HOST=localhost
+    DB_PORT=5432
+    DB_USERNAME=your_db_username
+    DB_PASSWORD=your_db_password
+    DB_DATABASE=job_finder
+    ```
+
+4.  **Run database migrations:**
+    This will create the necessary tables in your PostgreSQL database.
+    ```bash
+    npm run migration:run
+    # or
+    pnpm migration:run
+    ```
+
+5.  **Build the project:**
+    ```bash
+    npm run build
+    # or
+    pnpm build
+    ```
+
+6.  **Run the application:**
+    ```bash
+    # Development mode (with watch)
+    npm run start:dev
+    # or
+    pnpm start:dev
+
+    # Production mode
+    npm run start:prod
+    # or
+    pnpm start:prod
+    ```
+
+## 💡 Usage
+
+### Scraping Jobs
+
+You can trigger a job scraping process by sending a POST request to the `/insert` endpoint with a `k` query parameter for the job keyword.
+
+**Example using `curl`:**
 
 ```bash
-$ npm install
+curl -X POST "http://localhost:3000/insert?k=nestjs"
 ```
 
-## Compile and run the project
+This will scrape jobs related to "nestjs" from `itviec.com` and store them in the database.
+
+### Fetching Job Listings
+
+You can retrieve all scraped job listings by sending a GET request to the `/jobs` endpoint.
+
+**Example using `curl`:**
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+curl -X GET "http://localhost:3000/jobs"
 ```
 
-## Run tests
+This will return a JSON array of all job postings currently stored in the database.
 
-```bash
-# unit tests
-$ npm run test
+## ✨ Footer
 
-# e2e tests
-$ npm run test:e2e
+© 2023 JobScout. All rights reserved.
 
-# test coverage
-$ npm run test:cov
-```
+[Back to Top](#project-title--badges) ⬆️
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+---
